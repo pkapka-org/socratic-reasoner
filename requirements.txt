@@ -1,0 +1,9 @@
+# runtime: standard library only (web lookup via urllib)
+# local model backend:
+ollama>=0.3
+# GPU host (Kaggle) backend:
+# torch>=2.1
+# transformers>=4.44
+# accelerate>=0.30
+# dev:
+pytest>=7
