@@ -48,9 +48,22 @@ python src/evaluate.py --backend transformers --model Qwen/Qwen2.5-1.5B-Instruct
 ```
 
 <!-- RESULTS:START -->
-_Measured run in progress on Kaggle (`kaggle/socratic_kernel.py`, Qwen2.5-1.5B-Instruct
-with live Wikipedia). This section is filled with draft-vs-final accuracy, and the
-fixed/broken counts, when the job completes._
+Measured on Kaggle (`Qwen2.5-1.5B-Instruct` + live Wikipedia) over 14 factual questions:
+
+| metric | value |
+|---|---|
+| draft accuracy | 0.929 |
+| final accuracy | 0.857 |
+| fixed by Socratic layer | 0 |
+| broken by Socratic layer | 1 |
+
+Honest read: on this set the layer **did not help — it slightly hurt** (one answer
+over-revised). The reason is diagnostic, not a bug: the 1.5B base was already right on
+13/14 easy, timeless facts, so there was almost nothing to fix and every revision is pure
+downside risk. The design targets the opposite regime — a weaker base model, or
+questions that are ambiguous, multi-hop, or time-sensitive (where retrieval adds facts
+the model lacks). The harness reports fixed-vs-broke precisely so this trade-off is
+visible rather than hidden; a fair evaluation needs a harder, retrieval-sensitive set.
 <!-- RESULTS:END -->
 
 ## Tests
